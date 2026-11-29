@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
 
 @Configurable
-@TeleOp(name = "Main Teleop") //create the teleOp
+@TeleOp (name = "Main Teleop") //create the teleOp
 public class MainTeleop extends OpMode {
     @Sorter(sort 0) public static double TargetVelocity = 3000;
     private ElapsedTime loopTimer = new ElapsedTime ();
@@ -13,7 +13,7 @@ public class MainTeleop extends OpMode {
     public void init() /*british*/ {
         // Initializes everything: Subsystems, Hubs, and Telemetry
         robot.init(hardwareMap, telemetry);
-}
+    }
 
     @Override
     public void start() {
