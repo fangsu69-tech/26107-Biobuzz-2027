@@ -13,7 +13,7 @@ public class IntakeSubsystem {
     public void initialize(com.qualcomm.robotcore.hardware.HardwareMap hwMap) {
         intakeMotor = hwMap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
         transferServo1 = hwMap.get(CRServo.class, "left_intake_servo");
