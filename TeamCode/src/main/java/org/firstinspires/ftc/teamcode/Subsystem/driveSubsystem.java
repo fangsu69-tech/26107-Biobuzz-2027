@@ -68,5 +68,94 @@ public class DriveSubsystem {
         fl.setDirection(DcMotorEx.Direction.REVERSE);
         bl.setDirection(DcMotorEx.Direction.REVERSE);
         fr.setDirection(DcMotorEx.Direction.REVERSE);
+
+        // Pinpoint Setup
+        odo = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        odo.setOffsets(44, 0, DistanceUnit.MM); // !ADD NEW ROBOT OFFSETS!!!
+        odo.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        odo.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        odo.resetPosAndIMU(); //reset odo pos
+
+        // Battery Voltage Sensor
+        batteryVoltageSensor = hwMap.voltageSensor.iterator().next();
     }
+
+    public void updateOdo() {
+        odo.update();
+        TelemetryUtils.addData("Odo Status", odo.getDeviceStatus()); // send status to telemetry
+
+        Pose2D pos = odo.getPosition(); // get current pos
+        TelemetryUtils.addData("Odo x pos", pos.getX(DistanceUnit.MM)); // send positions to telemetry
+        TelemetryUtils.addData("Odo y pos", pos.getY(DistanceUnit.MM));
+        TelemetryUtils.addData("Odo heading", pos.getHeading(AngleUnit.DEGREES));
+    }
+
+    private void applyMotorPower(double y, double x, double rx) {
+        double currentVoltage = batteryVoltageSensor.getVoltage();
+        // We cap the voltage at 12 to ensure we don't try to "overdrive"
+        // when the battery is low, which could cause brownouts.
+        double voltageScale = 12.0 / currentVoltage;
+        double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1.0);
+        double scale = voltageScale / denominator;
+
+        fl.setPower((y + x + rx) * scale);
+        fr.setPower((y - x - rx) * scale);
+        bl.setPower((y - x + rx) * scale);
+        br.setPower((y + x - rx) * scale);
+    }
+// driving stuff for gamepad, reads the inputs and do the stuff
+    public void gamepadDrive(Gamepad controller) {
+        // Get raw values and apply deadband/cubing
+        double rawX = (Math.abs(controller.left_stick_x) > 0.05) ? controller.left_stick_x : 0;
+        double rawY = (Math.abs(controller.left_stick_y) > 0.05) ? -controller.left_stick_y : 0;
+        double rawRx = (Math.abs(controller.right_stick_x) > 0.05) ? controller.right_stick_x : 0;
+        // Exponential Shaping (Cubing the inputs) to make robot nicer to drive
+        // Cubing preserves the negative/positive sign automatically
+        double x = Math.pow(rawX, 3);
+        double y = Math.pow(rawY, 3);
+        double rx = Math.pow(rawRx, 3);
+        if (acceleration) {
+            x = x/2;
+            y = y/2;
+        }
+        @SuppressLint("DefaultLocale")
+        public void logMotorCurrent() {
+            double flC = fl.getCurrent(CurrentUnit.AMPS);
+            double frC = fr.getCurrent(CurrentUnit.AMPS);
+            double blC = bl.getCurrent(CurrentUnit.AMPS);
+            double brC = br.getCurrent(CurrentUnit.AMPS);
+
+            double totalCurr = flC + frC + blC + brC;
+
+            // Log individual for debug diagnostics
+            TelemetryUtils.debug("FL/FR Amps", String.format("%.1f / %.1f", flC, frC));
+            TelemetryUtils.debug("BL/BR Amps", String.format("%.1f / %.1f", blC, brC));
+            TelemetryUtils.addData("Total Drive Amps", totalCurr);
+
+            // Check for whole-robot stall (Average)
+            if ((totalCurr / 4.0) > 8.0) {
+                TelemetryUtils.addData("WARNING", "ROBOT STALL DETECTED");
+            }
+
+            // Check for single-motor failure (Individual)
+            // If one motor is significantly higher than the average, it's a mechanical bind
+            if (flC > 10.0 || frC > 10.0 || blC > 10.0 || brC > 10.0) {
+                TelemetryUtils.addData("CRITICAL", "SINGLE MOTOR OVERLOAD");
+            }
+        }
+        public double angleWrap(double degrees) {
+            while (degrees > 180) degrees -= 360;
+            while (degrees < -180) degrees += 360;
+            return degrees;
+        }
+
+        public double getHeading() {
+            // Get heading from pinpoint odometry in radians
+            return odo.getPosition().getHeading(AngleUnit.RADIANS);
+        }
+
+        public void resetHeading() {
+            odo.resetPosAndIMU(); // Resets pinpoint heading to 0
+
+        }
 }
