@@ -38,7 +38,6 @@ public class MainTeleop extends OpMode {
         // Transfer stuff
         if (gamepad2.b) {
             robot.intake.runTransfer();
-            robot.intake.runIntake();
         } else if (gamepad2.x) {
             robot.intake.retractTransfer();
         } else {
@@ -46,19 +45,24 @@ public class MainTeleop extends OpMode {
         }
 
         // Shooter stuff
-        robot.shooter.setRPM(teargetVelocity);
-        if (gamepad2.y) {
-            robot.shooter.run();
-            TelemetryUtils.addData("targetRPM", teargetVelocity);
+        robot.shooter.setRPMPollen(targetVelocity);
+        if (gamepad2.x) {
+            robot.shooter.runPollen();
+            TelemetryUtils.addData("targetRPMPollen", targetVelocity);
         } else {
-            robot.shooter.stop();
-            TelemetryUtils.addData("targetRPM", 0); // does nothing if you dont press Y
+            robot.shooter.stopPollen();
+            TelemetryUtils.addData("targetRPMPollen", 0); // does nothing if you dont press X
+
+        }
+        robot.shooter.setRPMNectar(targetVelocity);
+        if (gamepad2.y) {
+            robot.shooter.runNectar();
+            TelemetryUtils.addData("targetRPMNectar", targetVelocity);
+        } else {
+            robot.shooter.stopNectar();
+            TelemetryUtils.addData("targetRPMNectar", 0); // does nothing if you dont press Y
         }
 
-        // reset heading
-        if (gamepad1.start) {
-            robot.drive.resetHeading();
-        }
         // Telemetry stuff
         double loopTime = loopTimer.milliseconds();
         loopTimer.reset();
