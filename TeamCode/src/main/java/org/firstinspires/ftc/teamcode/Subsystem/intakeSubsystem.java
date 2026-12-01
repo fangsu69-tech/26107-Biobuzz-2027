@@ -1,20 +1,28 @@
 package org.firstinspires.ftc.teamcode.subsystem.intakesubsystem;
 
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 public class intakeSubsystem {
-    private DcMotor intakeMotor;
-    private CRServo transferServo1, transferServo2;
+    private DcMotor intakeMotor, transferMotor;
+    private CRServo transferServoPollen, transferServoNectar;
     //it's a random number
     public static double intakeSpeed = 0.5;
 
     public void initialize(com.qualcom.robotcore.hardware.HardrwareMap hwMap){
-    intakeMotor = hwMap.get(DcMotor.clas,"intakeMotor")
-    intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
-    intakeMotor   .setDirection(DcMotorEx.Direction.FORWARD)
+        intakeMotor = hwMap.get(DcMotor.clas,"intakeMotor")
+        intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
+        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD)
+        transferMotor = hwMap.get(DcMotor.clas,"transferMotor")
+        transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
+        transferMotor.setDirection(DcMotorEx.Direction.FORWARD)
 
-    transferServo1 = hwMap.get(CRServo.class, "left_transfer_servo")
-    transferServo2 = hwMap.get(CRServo.class, "right_transfer_servo")
-
+        transferServoPollen = hwMap.get(CRServo.class, "PollenServo")
+        transferServoNectar = hwMap.get(CRServo.class, "NectarServo")
     }
 
     public void runIntake(){
@@ -30,20 +38,20 @@ public class intakeSubsystem {
     }
 
     public void runTransfer(){
-        transferServo1.setPower(1);
-        transferServo2.setPower(-1);
+        transferServoPollen.setPower(1);
+        transferServoNectar.setPower(1);
+        transferMotor.setPower(1);
     }
 
     public void retractTransfer(){
-        transferServo1.setPower(-1);
-        transferServo2.setPower(1);
+        transferServoPollen.setPower(-1);
+        transferServoNectar.setPower(-1);
+        transferMotor.setPower(-1);
     }
 
     public void stopTransfer(){
-        transferServo1.setPower(0);
-        transferServo2.setPower(0);
+        transferServoPollen.setPower(0);
+        transferServoNectar.setPower(0);
+        transferMotor.setPower(0);
     }
-
 }
-
-
