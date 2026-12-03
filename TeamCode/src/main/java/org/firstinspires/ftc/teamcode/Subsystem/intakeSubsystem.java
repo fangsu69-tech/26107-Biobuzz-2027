@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class intakeSubsystem {
     private DcMotor intakeMotor, transferMotor;
     private CRServo transferServoPollen, transferServoNectar;
-    //it's a random number
+    //it's a number
     public static double intakeSpeed = 0.5;
 
     public void initialize(com.qualcom.robotcore.hardware.HardrwareMap hwMap){
@@ -16,6 +16,7 @@ public class intakeSubsystem {
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
         intakeMotor.setDirection(DcMotorEx.Direction.FORWARD)
+
         transferMotor = hwMap.get(DcMotor.clas,"transferMotor")
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
