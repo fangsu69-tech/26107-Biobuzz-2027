@@ -1,6 +1,12 @@
 //
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
-
+import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.configurables.annotations.Sorter;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import org.firstinspires.ftc.teamcode.subsystems.Robot;
+import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 @Configurable
 @TeleOp (name = "Main Teleop") //create the teleOp
