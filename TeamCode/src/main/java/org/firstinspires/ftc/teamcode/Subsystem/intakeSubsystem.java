@@ -1,37 +1,36 @@
-package org.firstinspires.ftc.teamcode.subsystem.intakesubsystem;
+package org.firstinspires.ftc.teamcode.Subsystem;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Servo;
+
 public class intakeSubsystem {
     private DcMotor intakeMotor, transferMotor;
     private CRServo transferServoPollen, transferServoNectar;
     //it's a number
     public static double intakeSpeed = 0.5;
 
-    public void initialize(com.qualcom.robotcore.hardware.HardrwareMap hwMap){
-        intakeMotor = hwMap.get(DcMotor.clas,"intakeMotor")
+    public void initialize(com.qualcomm.robotcore.hardware.HardwareMap hwMap){
+        intakeMotor = hwMap.get(DcMotor.class,"intakeMotor");
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
-        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD)
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
-        transferMotor = hwMap.get(DcMotor.clas,"transferMotor")
+        transferMotor = hwMap.get(DcMotor.class,"transferMotor");
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT)
-        transferMotor.setDirection(DcMotorEx.Direction.FORWARD)
+        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        transferMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
-        transferServoPollen = hwMap.get(CRServo.class, "PollenServo")
-        transferServoNectar = hwMap.get(CRServo.class, "NectarServo")
+        transferServoPollen = hwMap.get(CRServo.class, "PollenServo");
+        transferServoNectar = hwMap.get(CRServo.class, "NectarServo");
     }
 
     public void runIntake(){
-        intakeMotor.setPower(intakeSpeed)
+        intakeMotor.setPower(intakeSpeed);
     }
 
     public void retractIntake(){
-        intakeMotor.setPower(-intakeSpeed)
+        intakeMotor.setPower(-intakeSpeed);
     }
 
     public void stopIntake(){

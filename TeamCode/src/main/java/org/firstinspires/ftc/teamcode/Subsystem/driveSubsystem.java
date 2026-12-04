@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.Subsystem;
 
 import android.annotation.SuppressLint;
 
@@ -39,6 +39,7 @@ public class DriveSubsystem {
     public double goalAprilTagYPos = 0.5;
     public boolean moveToAprilTag = false;
     */
+    public boolean acceleration = false;
 
     // Configuration Constants (Static for @Configurable) aka, no idea, read what it does ig and good luck
     @Sorter(sort = 0) public static boolean FieldOriented = false; // is field oriented enabled

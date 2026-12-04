@@ -5,13 +5,13 @@ import com.bylazar.configurables.annotations.Sorter;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import org.firstinspires.ftc.teamcode.subsystems.Robot;
+import org.firstinspires.ftc.teamcode.Subsystem.Robot;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 
 @Configurable
 @TeleOp (name = "Main Teleop") //create the teleOp
 public class MainTeleop extends OpMode {
-    @Sorter(sort 0) public static double TargetVelocity = 3000;
+    @Sorter(sort = 0) public static double TargetVelocity = 3000;
     private ElapsedTime loopTimer = new ElapsedTime ();
     Robot robot = new Robot();
 

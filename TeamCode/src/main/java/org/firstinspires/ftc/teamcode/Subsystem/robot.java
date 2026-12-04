@@ -1,16 +1,18 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.Subsystem;
 
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.hardware.lynx.LynxModule;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
+
 import java.util.List;
 
 public class Robot {
     // Subsystems
     public DriveSubsystem drive = new DriveSubsystem();
-    public IntakeSubsystem intake = new IntakeSubsystem();
-    public ShooterSubsystem shooter = new ShooterSubsystem();
+    public intakeSubsystem intake = new intakeSubsystem();
+    public TwoShooterSubsystem shooter = new TwoShooterSubsystem();
 
     // Hardware Hubs for Bulk Reads
     private List<LynxModule> allHubs;
