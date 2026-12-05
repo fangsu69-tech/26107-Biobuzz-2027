@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.utils.TelemetryUtils;
 public class TwoShooterSubsystem {
     //configure the 2 motors
     private DcMotorEx PollenMotor;
-    private DcMotorEx NectorMotor;
+    private DcMotorEx NectarMotor;
 
     //PID for later
     private PIDController velocityPID;
@@ -30,16 +30,16 @@ public class TwoShooterSubsystem {
 
     public void initialize(com.qualcomm.robotcore.hardware.HardwareMap hwMap) {
         PollenMotor = hwMap.get(DcMotorEx.class, "PollenMotor");
-        //NectarMotor = hwMap.get(DcMotorEx.class, "NectarMotor");
+        NectarMotor = hwMap.get(DcMotorEx.class, "NectarMotor");
 
         PollenMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         PollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         PollenMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-       /* NectarMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        NectarMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         NectarMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         NectarMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-*/
+
         velocityPID = new PIDController(kP, kI, kD);
         velocityPID.setOutputMax(1.0);
     }

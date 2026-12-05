@@ -10,9 +10,9 @@ import java.util.List;
 
 public class Robot {
     // Subsystems
-    public DriveSubsystem drive = new DriveSubsystem();
+    public DriveSubSystem drive = new DriveSubSystem();
     public intakeSubsystem intake = new intakeSubsystem();
-    public TwoShooterSubsystem shooter = new TwoShooterSubsystem();
+    //public TwoShooterSubsystem shooter = new TwoShooterSubsystem();
 
     // Hardware Hubs for Bulk Reads
     private List<LynxModule> allHubs;
@@ -26,7 +26,7 @@ public class Robot {
         // Initialize Intake Subsystem
         intake.initialize(hwMap);
         // Initialize Shooter Subsystem
-        shooter.initialize(hwMap);
+        //shooter.initialize(hwMap);
         // Set up Bulk Reads for all REV Hubs
         allHubs = hwMap.getAll(LynxModule.class);
         for (LynxModule hub : allHubs) {

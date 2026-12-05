@@ -31,7 +31,7 @@ public class DriveSubsystem {
     private final ElapsedTime visionTimer = new ElapsedTime();
     private double lastKnownTx = 0;
     private double lastKnownTy = 0;
-    /* for limelight that i'm not touching for now
+    /* for limelight, i'm not touching for now
     private double targetHeading = 0;
     private boolean isLocking = false;
     public boolean acceleration = false;
